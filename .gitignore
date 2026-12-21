@@ -1,14 +1,9 @@
-# Git ignore for Python projects 
 __pycache__/
 *.py[cod]
-*$py.class
+.venv/
 venv/
-.env/
-build/
-dist/
-*.exe
-*.pkg
+.env
 .vscode/
 .idea/
-Thumbs.db
 .DS_Store
+Thumbs.db

@@ -1,4 +1,4 @@
-opencv-python
-mediapipe
-numpy
-pyautogui
+# mp.solutions (used here) was removed in later MediaPipe releases
+mediapipe==0.10.21
+opencv-python>=4.8,<5
+numpy<2

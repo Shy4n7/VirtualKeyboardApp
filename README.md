@@ -1,77 +1,59 @@
-# AI Virtual Keyboard ⌨️
+# Virtual Keyboard
 
-[![Python](https://img.shields.io/badge/python-3.x-blue.svg)](https://www.python.org/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-4.x-green.svg)](https://opencv.org/)
-[![Mediapipe](https://img.shields.io/badge/Mediapipe-Latest-orange.svg)](https://google.github.io/mediapipe/)
+**Type in the air: a webcam keyboard you control by pointing your index finger, built with MediaPipe and OpenCV.**
 
-A futuristic AI-powered virtual keyboard that allows you to type in mid-air using hand gestures. Built with Python, OpenCV, and Mediapipe for real-time computer vision performance.
+![Typing the word TYPEWRITER by pointing at keys](docs/demo.gif)
 
-## 🌟 Features
+*Recorded by running the app on frames built from a public MediaPipe sample hand photo, not a live webcam.*
 
-- **Touchless Typing**: Type using only hand gestures and finger movements
-- **Real-time Tracking**: Low-latency hand tracking for a smooth experience
-- **Intelligent Detection**: Uses distance between fingertips to simulate "clicks"
-- **Visual Feedback**: Keys light up and change color upon interaction
-- **Offline Capable**: Runs entirely locally without internet dependency
+## Features
 
-## 🚀 Quick Start
+- QWERTY keyboard drawn over the camera view, with Space, Back and Clear
+- Point at a key with your index finger to type it
+- Closing your hand into a fist stops typing
+- Typed text appears in a second window
+- Runs locally on the CPU
 
-### Prerequisites
+## Tech stack
 
-```bash
-Python 3.8+
-Webcam
-```
+Python, MediaPipe Hands, OpenCV, NumPy
 
-### Installation
+## How to run
+
+You need Python 3.9 to 3.12 and a webcam. The pinned MediaPipe version has no build for Python 3.13 or newer.
 
 ```bash
-# Clone repository
 git clone https://github.com/Shy4n7/VirtualKeyboardApp.git
 cd VirtualKeyboardApp
-
-# Install dependencies
-pip install opencv-python mediapipe cvzone numpy
-
-# Run the application
-python main.py
+pip install -r requirements.txt
+python src/virtual_keyboard.py
 ```
 
-## 💡 How It Works
+Press `Esc` to quit.
 
-1. **Hand Detection**: The app uses Mediapipe to detect hand landmarks in real-time.
-2. **Position Mapping**: Finger coordinates are mapped to the virtual keyboard layout.
-3. **Click Simulation**: When the distance between the index finger and thumb (or depth) falls below a threshold, a "click" is registered.
-4. **Input Generation**: The `pynput` or similar library sends the keystroke to the operating system.
+## How it works
 
-## 🛠️ Tech Stack
+1. MediaPipe finds 21 hand landmarks in each mirrored frame.
+2. The index finger counts as extended when its tip (landmark 8) is above its middle joint (landmark 6).
+3. If the fingertip is inside a key, that key is typed.
+4. A 0.3 second delay between key presses stops one touch from typing dozens of letters.
 
-- **Language**: Python
-- **Computer Vision**: OpenCV
-- **ML Pipeline**: Google Mediapipe
-- **Utilities**: CVZone, NumPy
+## Limitations
 
-## 🎓 Skills Demonstrated
+- Holding your finger on a key repeats it every 0.3 seconds. There is no click gesture.
+- Text stays in the app window. It is not sent to other programs.
+- The keyboard sits at the bottom of the frame, so your palm can leave the picture on the lower rows and tracking drops out. Sitting further from the camera helps.
 
-- Computer Vision & Image Processing
-- Real-time Gesture Recognition
-- Human-Computer Interaction (HCI)
-- Coordinate Geometry & Vector Math
-- Python Application Development
+## Results
 
-## 🤝 Contributing
+No accuracy or typing speed test has been run for this project.
 
-Contributions are welcome! Feel free to submit issues or pull requests.
+## What I learned
 
-## 📝 License
+- Simple landmark comparisons are enough for basic gestures, with no extra model to train.
+- Without a delay, a detector that runs on every frame types the same key again and again.
+- Where the controls sit on screen matters as much as the model, because tracking fails once the palm is out of view.
 
-This project is licensed under the MIT License.
+## License
 
-## 📧 Contact
-
-**Shyan**
-- GitHub: [@Shy4n7](https://github.com/Shy4n7)
-
----
-
-*Type the future with AI*
+[MIT](LICENSE)
